@@ -14,6 +14,12 @@ jobs:
           PROJECT_DIR=$(find temp_unzip -name "settings.gradle" -exec dirname {} \; | head -n 1)
           echo "Project found in: $PROJECT_DIR"
           cp -r "$PROJECT_DIR"/* .
+          
+          mkdir -p app/src/main/res/mipmap
+          echo "" > app/src/main/res/mipmap/ic_launcher.png
+          mkdir -p app/src/main/res/drawable
+          echo "" > app/src/main/res/drawable/ic_launcher.png
+          
           ls -la
 
       - name: Set up JDK 17
