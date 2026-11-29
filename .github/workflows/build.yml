@@ -8,13 +8,13 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Unzip Project
+      - name: Unzip and Locate Project
         run: |
           unzip Utaurecorder.zip -d temp_unzip
-          find temp_unzip -name "settings.gradle" -exec dirname {} \; | while read dir; do
-            cp -r "$dir"/* .
-          done
-          rm -rf temp_unzip
+          PROJECT_DIR=$(find temp_unzip -name "settings.gradle" -exec dirname {} \; | head -n 1)
+          echo "Project found in: $PROJECT_DIR"
+          cp -r "$PROJECT_DIR"/* .
+          ls -la
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
