@@ -18,6 +18,11 @@ jobs:
           if [ -d "UTAU_recordings" ]; then cp -rf UTAU_recordings/* .; fi
           if [ -d "UTAU-Recorder-" ]; then cp -rf UTAU-Recorder-/* .; fi
 
+          # Fix missing mipmap-hdpi/ic_launcher.png
+          mkdir -p app/src/main/res/mipmap-hdpi
+          ICON=$(find . -name "ic_launcher.png" | head -n 1)
+          if [ -n "$ICON" ]; then cp -f "$ICON" app/src/main/res/mipmap-hdpi/ic_launcher.png; fi
+
           # Fix JSONException in OtoGenerator
           find . -name "OtoGenerator.java" -exec sed -i 's/overrides\.getJSONObject(alias)/overrides.optJSONObject(alias)/g' {} +
 
